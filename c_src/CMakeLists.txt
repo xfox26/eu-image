@@ -147,6 +147,7 @@ endif()
 # ============================================================================
 add_library(euimage SHARED
     euimage.c
+    euimage_exif.c
 )
 target_include_directories(euimage
     PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
@@ -218,6 +219,7 @@ if(EUIMAGE_BUILD_TESTS)
     elseif(NOT WIN32)
         target_compile_options(test_euimage PRIVATE -pthread)
         target_link_options(test_euimage PRIVATE -pthread)
+        target_link_libraries(test_euimage PRIVATE m)
     endif()
     if(EUIMAGE_SAN_FLAGS)
         target_compile_options(test_euimage PRIVATE ${EUIMAGE_SAN_FLAGS})

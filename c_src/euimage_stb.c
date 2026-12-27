@@ -5,7 +5,7 @@
  * are exported from libeuimage.so / euimage.dll (see [RISK-072]).
  */
 
-#if defined(__GNUC__) || defined(__clang__)
+#if !defined(_WIN32) && (defined(__GNUC__) || defined(__clang__))
 #  define EUIMG_STB_HIDDEN __attribute__((visibility("hidden")))
 #else
 #  define EUIMG_STB_HIDDEN
