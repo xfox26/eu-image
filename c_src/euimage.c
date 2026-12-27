@@ -477,7 +477,7 @@ euimg_image_t *euimg_load_mem(const uint8_t *data, size_t len, int auto_orient) 
         int pw = 0, ph = 0, pcomp = 0;
         if (!stbi_info_from_memory(data, (int)len, &pw, &ph, &pcomp)) {
             const char *reason = stbi_failure_reason();
-            euimg_set_error_internal(reason != NULL ? reason : "unsupported or corrupt image");
+            euimg_set_error_internal((reason != NULL && reason[0] != '\0') ? reason : "unsupported or corrupt image");
             return NULL;
         }
         size_t byte_sz = 0;
@@ -488,7 +488,7 @@ euimg_image_t *euimg_load_mem(const uint8_t *data, size_t len, int auto_orient) 
         uint8_t *pixels = stbi_load_from_memory(data, (int)len, &dw, &dh, &dcomp, 4);
         if (pixels == NULL) {
             const char *reason = stbi_failure_reason();
-            euimg_set_error_internal(reason != NULL ? reason : "image decode failed");
+            euimg_set_error_internal((reason != NULL && reason[0] != '\0') ? reason : "image decode failed");
             return NULL;
         }
         if (!euimg_check_dims(dw, dh, &byte_sz)) {
@@ -553,7 +553,7 @@ euimg_image_t *euimg_load_hdr_mem(const uint8_t *data, size_t len, float exposur
     int pw = 0, ph = 0, pcomp = 0;
     if (!stbi_info_from_memory(data, (int)len, &pw, &ph, &pcomp)) {
         const char *reason = stbi_failure_reason();
-        euimg_set_error_internal(reason != NULL ? reason : "invalid HDR header");
+        euimg_set_error_internal((reason != NULL && reason[0] != '\0') ? reason : "invalid HDR header");
         return NULL;
     }
     size_t byte_sz = 0;
@@ -565,7 +565,7 @@ euimg_image_t *euimg_load_hdr_mem(const uint8_t *data, size_t len, float exposur
     float *hdr = stbi_loadf_from_memory(data, (int)len, &dw, &dh, &dcomp, 4);
     if (hdr == NULL) {
         const char *reason = stbi_failure_reason();
-        euimg_set_error_internal(reason != NULL ? reason : "HDR decode failed");
+        euimg_set_error_internal((reason != NULL && reason[0] != '\0') ? reason : "HDR decode failed");
         return NULL;
     }
     if (!euimg_check_dims(dw, dh, &byte_sz)) {
@@ -667,7 +667,7 @@ int euimg_probe_mem(const uint8_t *data, size_t len, int *out_w, int *out_h,
     int w = 0, h = 0, comp = 0;
     if (!stbi_info_from_memory(data, (int)len, &w, &h, &comp) || w <= 0 || h <= 0) {
         const char *reason = stbi_failure_reason();
-        euimg_set_error_internal(reason != NULL ? reason : "unrecognized image format");
+        euimg_set_error_internal((reason != NULL && reason[0] != '\0') ? reason : "unrecognized image format");
         return 0;
     }
     if (out_w != NULL)        *out_w = w;

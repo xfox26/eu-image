@@ -20,6 +20,12 @@
 #define STBI_NO_PIC
 #define STBI_NO_PNM
 
+#ifdef _WIN32
+/* Avoid MinGW posix emutls pulling in libwinpthread-1.dll (see [EINS-013] / [RISK-070]). */
+#  define STBI_NO_THREAD_LOCALS
+#  define STBI_NO_FAILURE_STRINGS
+#endif
+
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
