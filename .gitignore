@@ -1,0 +1,15 @@
+lib/
+c_src/build*/
+build/
+dist/
+pkg/
+tmp/
+*.o
+*.so
+*.so.*
+*.dll
+*.exe
+*.a
+ex.err
+unittest.log
+__pycache__/
