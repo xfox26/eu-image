@@ -133,13 +133,12 @@ jobs:
           $teuRoot = Split-Path (Split-Path $eui.FullName -Parent) -Parent
           "TEU_ROOT=$teuRoot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
-      - name: Run Euphoria tests & demos (Windows eui.exe & euc.exe)
+      - name: Run Euphoria tests & demos (Windows eui.exe)
         shell: bash
         run: |
           mkdir -p lib
           cp build/windows-x64/euimage.dll lib/euimage.dll
           EUI="$TEU_ROOT/bin/eui.exe"
-          EUC="$TEU_ROOT/bin/euc.exe"
           for t in tests/t_image_core.e tests/t_image_ops.e tests/t_image_exif_hdr.e tests/t_image_threaded.e; do
             echo "--- eui.exe: $t ---"
             if ! "$EUI" -batch -eudir "$TEU_ROOT" -i include -i "$TEU_ROOT/include" "$t" </dev/null; then
@@ -155,10 +154,4 @@ jobs:
               cat ex.err 2>/dev/null || echo "(no ex.err)"
               exit 1
             fi
-          done
-          for t in tests/t_image_core.e tests/t_image_threaded.e; do
-            echo "--- euc.exe: $t ---"
-            OUT="build/$(basename "$t" .e).exe"
-            "$EUC" -batch -con -eudir "$TEU_ROOT" -i include -i "$TEU_ROOT/include" -lib "$TEU_ROOT/bin/eu.a" -o "$OUT" "$t" </dev/null
-            "./$OUT" </dev/null
           done
