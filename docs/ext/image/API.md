@@ -1037,7 +1037,13 @@ Integer C routine ID suitable for `c_proc()`.
 public function peek_ptr(atom addr)
 ```
 
-_No docstring provided._
+Read a pointer-sized unsigned value from memory address `addr` (`8` bytes on 64-bit, `4` bytes on 32-bit).
+
+Parameters:
+- `addr`: native memory address holding a C pointer.
+
+Returns:
+Unsigned pointer value (`atom`).
 
 #### `peek_size_t`
 
@@ -1045,7 +1051,13 @@ _No docstring provided._
 public function peek_size_t(atom addr)
 ```
 
-_No docstring provided._
+Read a `size_t` unsigned value from memory address `addr` (`8` bytes on 64-bit, `4` bytes on 32-bit).
+
+Parameters:
+- `addr`: native memory address holding a C `size_t`.
+
+Returns:
+Unsigned size value (`atom`).
 
 #### `parse_rgba`
 
@@ -1053,4 +1065,10 @@ _No docstring provided._
 public function parse_rgba(object rgba)
 ```
 
-_No docstring provided._
+Normalize a color argument (`{r, g, b}`, `{r, g, b, a}`, or packed `0xRRGGBBAA`) into `{r, g, b, a}`.
+
+Parameters:
+- `rgba`: 3- or 4-element `0..255` sequence, or packed 32-bit `0xRRGGBBAA` atom.
+
+Returns:
+Normalized `{r, g, b, a}` sequence on success, or `-1` if `rgba` is invalid.

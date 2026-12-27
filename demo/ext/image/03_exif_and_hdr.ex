@@ -1,11 +1,24 @@
 -- Demo 03: Read-Only EXIF Inspection, Privacy Strip, and HDR Tone Mapping
+-- ============================================================================
+-- Shows how `eu-image` handles camera metadata and High Dynamic Range images:
+--   1. `img_exif_file()` returns a pure Euphoria `{{key, val}, ...}` sequence
+--      (zero `std/map.e` handles, safe to send across threads)
+--   2. `img_exif_get()` performs safe lookups with fallback defaults
+--   3. Saving any image automatically strips EXIF & GPS tags for privacy
+--   4. `img_load_hdr()` converts Radiance `.hdr` floats to sRGB RGBA8 using
+--      either `IMG_TONEMAP_ACES` or `IMG_TONEMAP_REINHARD`
 --
--- Run from repo root:
+-- Run from the repository or Bundle root:
 --   eui demo/ext/image/03_exif_and_hdr.ex
 
 include std/filesys.e
 include ext/image/image.e
 
+-- NOTE (Demo/Test Automation Helper Only):
+-- `script_dir()` below is ONLY a path-resolution helper used for automated testing
+-- and for locating the bundled `assets/` folder regardless of your current working
+-- directory. It is NOT part of `eu-image` and is NOT needed in your own programs,
+-- where you simply pass your image paths directly to `img_load()` / `img_save()`.
 function script_dir()
 	if file_exists("demo" & SLASH & "ext" & SLASH & "image" & SLASH & "assets" & SLASH & "sample_photo.jpg") then
 		return "demo" & SLASH & "ext" & SLASH & "image"
@@ -26,7 +39,8 @@ sequence assets_dir = base_dir & SLASH & "assets"
 sequence out_dir = base_dir & SLASH & "out"
 create_directory(out_dir)
 
--- 1. Read-only EXIF metadata as pure {{key, val}, ...} pairs
+-- Step 1: Parse EXIF metadata (JPEG APP1 or WebP RIFF EXIF).
+-- Returns `{}` when an image has no EXIF, or `-1` on I/O error.
 sequence jpg_path = assets_dir & SLASH & "sample_photo.jpg"
 object exif = img_exif_file(jpg_path)
 if atom(exif) then
@@ -44,6 +58,8 @@ for i = 1 to length(exif) do
 		printf(1, "%g\n", {v})
 	end if
 end for
+
+-- Look up individual fields with `img_exif_get(exif, key, default_val)`
 printf(1, "Helper lookup: camera=%s %s, orientation=%d, ISO=%d\n", {
 	img_exif_get(exif, "make", "unknown"),
 	img_exif_get(exif, "model", "unknown"),
@@ -51,13 +67,14 @@ printf(1, "Helper lookup: camera=%s %s, orientation=%d, ISO=%d\n", {
 	img_exif_get(exif, "iso", 0)
 })
 
--- 2. Saving automatically strips EXIF & GPS metadata
+-- Step 2: Re-encoding/saving strips all EXIF and GPS tags automatically.
+-- `img_convert()` also auto-orients the pixels before saving.
 sequence clean_jpg = out_dir & SLASH & "03_stripped.jpg"
 img_convert(jpg_path, clean_jpg, 90)
 object stripped_exif = img_exif_file(clean_jpg)
 printf(1, "After img_convert() -> EXIF entry count = %d (GPS/EXIF stripped)\n", {length(stripped_exif)})
 
--- 3. Radiance HDR (.hdr) with ACES vs Reinhard tone mapping
+-- Step 3: Load a Radiance `.hdr` file and compare ACES vs Reinhard tone mapping.
 sequence hdr_path = assets_dir & SLASH & "sample_hdr.hdr"
 atom hdr_aces = img_load_hdr(hdr_path, 1.0, IMG_TONEMAP_ACES)
 atom hdr_rein = img_load_hdr(hdr_path, 1.0, IMG_TONEMAP_REINHARD)
@@ -67,6 +84,8 @@ if hdr_aces = 0 or hdr_rein = 0 then
 end if
 img_save(hdr_aces, out_dir & SLASH & "03_hdr_aces.png")
 img_save(hdr_rein, out_dir & SLASH & "03_hdr_reinhard.png")
+
+-- Inspect the bright HDR sun pixel `(72, 14)` after tone mapping & sRGB gamma
 printf(1, "HDR sun pixel ACES=", {})
 print(1, img_get_pixel(hdr_aces, 72, 14))
 printf(1, " vs Reinhard=", {})

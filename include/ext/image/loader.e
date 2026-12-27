@@ -258,8 +258,14 @@ public function euimage_bind_proc(sequence name, sequence args)
 	return define_c_proc(lib, c_sym(name), args)
 end function
 
--- Internal portable memory/color helpers shared across `image.e`, `pixels.e`, and `exif.e`.
-
+--**
+-- Read a pointer-sized unsigned value from memory address `addr` (`8` bytes on 64-bit, `4` bytes on 32-bit).
+--
+-- Parameters:
+-- - `addr`: native memory address holding a C pointer.
+--
+-- Returns:
+-- Unsigned pointer value (`atom`).
 public function peek_ptr(atom addr)
 	ifdef BITS64 then
 		return peek8u(addr)
@@ -268,6 +274,14 @@ public function peek_ptr(atom addr)
 	end ifdef
 end function
 
+--**
+-- Read a `size_t` unsigned value from memory address `addr` (`8` bytes on 64-bit, `4` bytes on 32-bit).
+--
+-- Parameters:
+-- - `addr`: native memory address holding a C `size_t`.
+--
+-- Returns:
+-- Unsigned size value (`atom`).
 public function peek_size_t(atom addr)
 	ifdef BITS64 then
 		return peek8u(addr)
@@ -276,6 +290,14 @@ public function peek_size_t(atom addr)
 	end ifdef
 end function
 
+--**
+-- Normalize a color argument (`{r, g, b}`, `{r, g, b, a}`, or packed `0xRRGGBBAA`) into `{r, g, b, a}`.
+--
+-- Parameters:
+-- - `rgba`: 3- or 4-element `0..255` sequence, or packed 32-bit `0xRRGGBBAA` atom.
+--
+-- Returns:
+-- Normalized `{r, g, b, a}` sequence on success, or `-1` if `rgba` is invalid.
 public function parse_rgba(object rgba)
 	if sequence(rgba) then
 		integer n = length(rgba)
