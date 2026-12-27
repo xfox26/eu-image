@@ -3,11 +3,13 @@ eu-image — Third-Party Software Notices
 
 1. stb (stb_image.h, stb_image_write.h, stb_image_resize2.h)
    - Author: Sean Barrett and contributors
-   - Source: https://github.com/nothings/stb
+   - Sources:
+     - https://github.com/nothings/stb (commit 21866938dc8288aec83f31bb02e655a0d3847cd7)
+     - https://github.com/nothings/stb_image_resize (commit 72be8edf031995a812fb4779a64abd2421190c2c)
    - License: Dual-licensed under Public Domain (Unlicense) or MIT License.
 
-2. libwebp (Google WebP Codec)
+2. libwebp (Google WebP Codec, v1.6.0)
    - Copyright (c) 2010, Google Inc. All rights reserved.
-   - Source: https://chromium.googlesource.com/webm/libwebp / https://github.com/webmproject/libwebp
+   - Source: https://github.com/webmproject/libwebp (tag v1.6.0)
    - License: BSD 3-Clause License.
    - Redistributed statically inside libeuimage.so / euimage.dll.

@@ -1,0 +1,6 @@
+EUIMAGE_1.0 {
+    global:
+        euimg_*;
+    local:
+        *;
+};
