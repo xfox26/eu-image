@@ -13,3 +13,4 @@ tmp/
 ex.err
 unittest.log
 __pycache__/
+demo/ext/image/out/

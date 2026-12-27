@@ -140,6 +140,10 @@ if(MINGW)
 endif()
 if(EUIMAGE_SAN_FLAGS)
     target_compile_options(euimage_stb PRIVATE ${EUIMAGE_SAN_FLAGS})
+    if(EUIMAGE_ENABLE_ASAN AND NOT MSVC)
+        # Avoid GCC 14 -fsanitize=object-size false positive on ternary array decay in stb_image_resize2.h:7679
+        target_compile_options(euimage_stb PRIVATE -fno-sanitize=object-size)
+    endif()
 endif()
 
 # ============================================================================
