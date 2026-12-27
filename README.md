@@ -2,9 +2,7 @@
 
 Self-contained, thread-safe image processing extension for **Threaded Euphoria** (`stb` + `libwebp` + read-only EXIF + HDR tone mapping).
 
-> **Status:** Workspace initialized — ready for Phase 1 implementation (`~/eu-ecosystem/prompts/08_eu_image.md`).
-
-## Highlights (Planned v1)
+## Highlights
 
 - Contiguous RGBA8 pixel buffers kept in C memory via opaque handles (zero sequence explosion)
 - Self-contained native library (`lib/libeuimage.so` / `lib/euimage.dll`) exporting only `euimg_*` symbols
