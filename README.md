@@ -1,6 +1,6 @@
 # eu-image
 
-Self-contained, thread-safe image processing extension for **Threaded Euphoria** (`stb` + `libwebp` + read-only EXIF + HDR tone mapping).
+Self-contained, thread-safe image processing extension for **Euphoria MT** (`stb` + `libwebp` + read-only EXIF + HDR tone mapping).
 
 ## Highlights
 

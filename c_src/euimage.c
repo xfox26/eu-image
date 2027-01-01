@@ -15,7 +15,7 @@
 #include "webp/encode.h"
 
 #ifndef EUIMAGE_VERSION_STR
-#define EUIMAGE_VERSION_STR "0.1.0-dev"
+#define EUIMAGE_VERSION_STR "0.1.1-dev"
 #endif
 
 #ifndef M_PI

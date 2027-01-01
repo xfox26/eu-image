@@ -1,6 +1,6 @@
 # eu-image
 
-Self-contained, thread-safe RGBA8 image processing extension for **Threaded Euphoria**, built on vendored `stb` (`stb_image`, `stb_image_write`, `stb_image_resize2`), Google `libwebp v1.6.0` (BSD-3-Clause), and a pure-C99 read-only EXIF parser.
+Self-contained, thread-safe RGBA8 image processing extension for **Euphoria MT**, built on vendored `stb` (`stb_image`, `stb_image_write`, `stb_image_resize2`), Google `libwebp v1.6.0` (BSD-3-Clause), and a pure-C99 read-only EXIF parser.
 
 ## Highlights
 

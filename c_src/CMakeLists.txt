@@ -15,14 +15,14 @@ if(NOT DEFINED EUIMAGE_VERSION OR EUIMAGE_VERSION STREQUAL "")
     if(EUIMAGE_GIT_VERSION)
         string(REGEX REPLACE "^v" "" EUIMAGE_VERSION "${EUIMAGE_GIT_VERSION}")
     else()
-        set(EUIMAGE_VERSION "0.1.0-dev")
+        set(EUIMAGE_VERSION "0.1.1-dev")
     endif()
 endif()
 
 if(EUIMAGE_VERSION MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+)")
     set(EUIMAGE_SEMVER "${CMAKE_MATCH_1}")
 else()
-    set(EUIMAGE_SEMVER "0.1.0")
+    set(EUIMAGE_SEMVER "0.1.1")
 endif()
 
 project(euimage

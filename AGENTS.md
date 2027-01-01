@@ -1,7 +1,7 @@
 # AGENTS.md — `eu-image`
 
 ## Project Overview
-- **Package:** `eu-image` (official self-contained image processing extension for the **Threaded Euphoria Bundle**)
+- **Package:** `eu-image` (official self-contained image processing extension for the **Euphoria MT Bundle**)
 - **Underlying C Libraries:** `stb` (`stb_image`, `stb_image_write`, `stb_image_resize2` — Public Domain / MIT) + Google `libwebp` (BSD-3-Clause) + pure-C99 read-only EXIF parser (`c_src/euimage_exif.c`)
 - **Single Native Binary:** `lib/libeuimage.so` (Linux) / `lib/euimage.dll` (Windows) exporting **only `euimg_*` symbols**
 - **Targets:** `linux-x64`, `linux-x86`, `linux-arm64`, `linux-arm`, `windows-x64`, `windows-x86`
@@ -31,7 +31,7 @@ Before starting any phase, read `/home/doug/eu-ecosystem/`:
 - Git identity: `Douglas Pereira <xfox26@gmail.com>`.
 - Remote `origin` on `https://github.com/xfox26/eu-image.git` (branch `main`). **ALWAYS `git push` immediately after every commit.**
 - Execute strictly **one phase at a time** following `/home/doug/eu-ecosystem/prompts/08_eu_image.md`. Present a concise plan and wait for approval before starting each phase.
-- Toolchain: `threaded_euphoria` `v4.2.0-threaded.10+` (`eui`, `euc`, `eutest` on `PATH` and `/home/doug/threadEU/source/build-linux-x64/`).
+- Toolchain: `EuphoriaMT` `v4.2.0-threaded.10+` (`eui`, `euc`, `eutest` on `PATH` and `/home/doug/threadEU/source/build-linux-x64/`).
 - Always pass `-batch </dev/null` when running Windows `.exe` binaries under WSL2 interop (and relative paths only).
 - Cap parallel builds at `-j2` (WSL2 ~3.8 GiB RAM + 1 GiB swap).
 - Update `/home/doug/eu-ecosystem/STATUS.md` and `ECOSYSTEM_STATE.json` after each milestone (local commit only in `eu-ecosystem`, never push).

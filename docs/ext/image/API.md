@@ -6,14 +6,14 @@
 
 | Module | Summary | Exports |
 | :--- | :--- | :--- |
-| [`image.e`](#imagee) | **eu-image — Official Image Processing Extension for Threaded Euphoria** (`namespace img`). | 35 routines, 9 constants |
+| [`image.e`](#imagee) | **eu-image — Official Image Processing Extension for Euphoria MT** (`namespace img`). | 35 routines, 9 constants |
 | [`exif.e`](#exife) | **Read-Only EXIF Metadata** (`namespace img_exif`). | 3 routines, 0 constants |
 | [`pixels.e`](#pixelse) | **Layer 2 — Batch & Zero-Copy Pixel Access** (`namespace img_pixels`). | 11 routines, 0 constants |
 | [`loader.e`](#loadere) | **Low-Level FFI Loader & C Bindings** (`namespace euimage_loader`). | 9 routines, 60 constants, 1 variable |
 
 ## `image.e`
 
-**eu-image — Official Image Processing Extension for Threaded Euphoria** (`namespace img`).
+**eu-image — Official Image Processing Extension for Euphoria MT** (`namespace img`).
 
 Self-contained RGBA8 image processing built on vendored `stb` (`stb_image`,
 `stb_image_write`, `stb_image_resize2`), Google `libwebp v1.6.0`, and a pure-C99

@@ -1,5 +1,5 @@
 --**
--- **eu-image — Official Image Processing Extension for Threaded Euphoria** (`namespace img`).
+-- **eu-image — Official Image Processing Extension for Euphoria MT** (`namespace img`).
 --
 -- Self-contained RGBA8 image processing built on vendored `stb` (`stb_image`,
 -- `stb_image_write`, `stb_image_resize2`), Google `libwebp v1.6.0`, and a pure-C99
